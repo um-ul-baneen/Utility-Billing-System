@@ -1,0 +1,233 @@
+<!-- templates/electricity_bill.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volte Serve Electricity Bill</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4fb;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .invoice-wrapper {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(to right, #2f855a, #68d391);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 1px;
+    }
+
+    .invoice-content {
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2f855a;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 280px;
+      background: #e6fffa;
+      padding: 15px 20px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    .box strong {
+      color: #2f855a;
+      font-size: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f0fff4;
+      color: #2f855a;
+    }
+
+    .totals {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .totals table {
+      width: 320px;
+    }
+
+    .totals td {
+      text-align: right;
+      padding: 8px 10px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 24px;
+      background: #2f855a;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+      margin: 0 10px;
+    }
+
+    button:hover {
+      background: #276749;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+      }
+      .box {
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invoice-wrapper">
+    <div class="header">
+      <h1>Volte Serve</h1>
+    </div>
+
+    <div class="invoice-content">
+      <h2>
+        <img src="https://static.vecteezy.com/system/resources/previews/013/192/195/original/simple-flat-lightning-electric-power-icon-energy-and-electricity-symbol-vector.jpg" alt="Electricity Icon" width="48" height="48"/>
+        Electricity Bill
+      </h2>
+
+      <div class="row">
+        <div class="box">
+          <strong>From:</strong><br>
+          Volte Serve Pvt Ltd<br>
+          volte@serve.com<br>
+          +92-300-0000000<br>
+          Karachi, Pakistan
+        </div>
+        <div class="box">
+          <strong>Bill To:</strong><br>
+          {{ user.name }}<br>
+          {{ user.email }}<br>
+          {{ user.phone }}<br>
+          <!-- You can add address here if available -->
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <strong>Invoice #: </strong>{{ bill.bill_id }}<br>
+        <strong>Date: </strong>{{ bill.upload_date }}<br>
+        <strong>Due Date: </strong>{{ bill.due_date }}<br>
+        <strong>Status: </strong>{{ bill.status }}<br>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Unit Cost (PKR)</th>
+            <th>Tax (%)</th>
+            <th>Service Charge (%)</th>
+            <th>Total (PKR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ unit_cost }}</td>
+            <td>{{ tax_percent }}</td>
+            <td>{{ service_percent }}</td>
+            <td>PKR {{ "%.2f"|format(total_amount) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <table>
+          <tr>
+            <td><strong>Subtotal:</strong></td>
+            <td>PKR {{ "%.2f"|format(unit_cost) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Total Tax:</strong></td>
+            <td>PKR {{ "%.2f"|format(tax_amount) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Service Charges:</strong></td>
+            <td>PKR {{ "%.2f"|format(service_charge) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Grand Total:</strong></td>
+            <td>PKR {{ "%.2f"|format(total_amount) }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="buttons">
+        <button onclick="window.print()">Download / Print PDF</button>
+      </div>
+
+      <div class="footer">
+        <p>Thank you for choosing Volte Serve!</p>
+        <p><a href="{{ url_for('auth.logout') }}">Logout</a></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

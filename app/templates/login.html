@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoltServe - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 text-blue-900 font-sans">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white fixed w-full top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <h1 class="text-2xl font-bold">VoltServe</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="Dashboard.html" class="hover:text-yellow-400 transition">Dashboard</a>
+        <a href="Paybill.html" class="hover:text-yellow-400 transition">Pay Bill</a>
+        <a href="Notifications.html" class="hover:text-yellow-400 transition">Notifications</a>
+        <a href="Register.html" class="hover:text-yellow-400 transition">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <main class="pt-28 flex justify-center items-center min-h-screen px-4">
+    {% if error %}
+      <div class="mb-4 text-red-600 font-medium text-center">
+        {{ error }}
+      </div>
+    {% endif %}
+    <form action="/login" method="POST" class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-center">User Login</h2>
+      <label class="block mb-2 font-semibold" for="user_id">User ID</label>
+      <input id="user_id" name="user_id" type="text" required placeholder="Enter User ID" 
+             class="w-full px-4 py-2 mb-4 border border-gray-300 rounded-md focus:outline-yellow-400" />
+      <label class="block mb-2 font-semibold" for="password">Password</label>
+      <input id="password" name="password" type="password" required placeholder="Enter Password" 
+             class="w-full px-4 py-2 mb-6 border border-gray-300 rounded-md focus:outline-yellow-400" />
+      <button type="submit" class="w-full bg-yellow-400 text-blue-900 font-semibold py-3 rounded-md hover:bg-yellow-300 transition">
+        Login
+      </button>
+      <p class="mt-4 text-center text-sm text-gray-600">
+        Don't have an account? <a href="Register.html" class="text-blue-800 hover:underline">Register here</a>.
+      </p>
+    </form>
+  </main>
+
+</body>
+</html>

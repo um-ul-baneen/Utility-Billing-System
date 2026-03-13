@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-white dark:bg-gray-900 text-gray-800 dark:text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utility Billing System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-blue-600 dark:bg-blue-800 text-white py-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <h1 class="text-2xl font-semibold">Utility Billing System</h1>
+            <button id="dark-toggle" class="bg-white dark:bg-gray-800 text-blue-600 dark:text-white px-3 py-1 rounded">
+                Toggle Mode
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-10">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold mb-4">Manage Bills with AI-Powered Notifications</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">Pay your electricity, water, and gas bills with personalized reminders and smart insights.</p>
+            <div class="flex justify-center gap-6">
+                <a href="/register" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded shadow">Register</a>
+                <a href="/login" class="bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-white px-6 py-2 rounded shadow">Login</a>
+                <a href="/admin/admin_login" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded shadow">Admin Login</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-800 text-center py-4 text-sm dark:text-gray-400">
+        &copy; {{ current_year }} Utility Billing System. All rights reserved.
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('dark-toggle');
+        toggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>

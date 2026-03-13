@@ -1,0 +1,7 @@
+<h1>Notifications for {{ user.name }}</h1>
+<ul>
+    {% for note in notifications %}
+        <li>{{ note }}</li>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('admin.admin_dashboard') }}">Back to Dashboard</a>

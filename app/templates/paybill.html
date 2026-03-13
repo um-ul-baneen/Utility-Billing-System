@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay Bill - VoltServe</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 p-8">
+
+    <div class="max-w-6xl mx-auto bg-white shadow-lg p-6 rounded-lg">
+        <h1 class="text-2xl font-bold mb-6 text-blue-900">VoltServe | Pay Your Bills</h1>
+
+        <!-- User Info -->
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold text-gray-700 mb-2">User Information</h2>
+            <p><strong>User ID:</strong> {{ user['user_id'] }}</p>
+            <p><strong>Name:</strong> {{ user['name'] }}</p>
+            <p><strong>Email:</strong> {{ user['email'] }}</p>
+            <p><strong>Phone:</strong> {{ user['phone'] }}</p>
+            <p><strong>Income:</strong> PKR {{ user['income'] }}</p>
+        </div>
+
+        <!-- Bills Table -->
+        <div>
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Your Bills</h2>
+            <table class="min-w-full text-sm text-left border">
+                <thead class="bg-gray-200 text-gray-700">
+                    <tr>
+                        <th class="py-2 px-4">Bill ID</th>
+                        <th class="py-2 px-4">Type</th>
+                        <th class="py-2 px-4">Usage Units</th>
+                        <th class="py-2 px-4">Meter Reading</th>
+                        <th class="py-2 px-4">Amount (PKR)</th>
+                        <th class="py-2 px-4">Due Date</th>
+                        <th class="py-2 px-4">Status</th>
+                        <th class="py-2 px-4">Action</th>
+                        <th class="py-2 px-4">PDF</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in bills %}
+                    <tr class="border-t">
+                        <td class="py-2 px-4">{{ bill['bill_id'] }}</td>
+                        <td class="py-2 px-4">{{ bill['bill_type'] }}</td>
+                        <td class="py-2 px-4">{{ bill['units'] }} kWh</td>
+                        <td class="py-2 px-4">{{ bill['meter_reading'] }}</td>
+                        <td class="py-2 px-4">{{ bill['amount'] }}</td>
+                        <td class="py-2 px-4">{{ bill['due_date'] }}</td>
+                        <td class="py-2 px-4">
+                            {% if bill['status'] == 'Unpaid' %}
+                                <span class="text-red-600 font-medium">Unpaid</span>
+                            {% else %}
+                                <span class="text-green-600 font-medium">Paid</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-2 px-4">
+                            {% if bill['status'] == 'Unpaid' %}
+                                <a href="{{ url_for('user.payment_options', bill_id=bill['bill_id']) }}"
+                                   class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">
+                                    Pay Now
+                                </a>
+                            {% else %}
+                                <span class="text-gray-500">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-2 px-4">
+                            <a href="{{ url_for('user.download_pdf', bill_id=bill['bill_id']) }}"
+                               class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded">
+                               Download
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center py-4 text-gray-500">No bills found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Link to Notifications -->
+        <div class="mt-6 text-center">
+            <a href="{{ url_for('user.notifications_page') }}"
+               class="text-blue-600 underline">
+                View AI-Generated Notifications
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

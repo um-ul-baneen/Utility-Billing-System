@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoltServe - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 text-blue-900 font-sans">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white fixed w-full top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <h1 class="text-2xl font-bold">VoltServe</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="{{ url_for('user.dashboard') }}" class="hover:text-yellow-400 transition font-semibold">Dashboard</a>
+        <a href="{{ url_for('user.pay_bill') }}" class="hover:text-yellow-400 transition">Pay Bill</a>
+        <a href="{{ url_for('user.notifications_page') }}" class="hover:text-yellow-400 transition">Notifications</a>
+        <a href="{{ url_for('auth.login') }}" class="hover:text-yellow-400 transition">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard Content -->
+  <main class="pt-28 max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8">Welcome, {{ user.name }}!</h2>
+
+    <section class="bg-white rounded-lg shadow p-6 mb-10">
+      <h3 class="text-xl font-semibold mb-4">Your Account Overview</h3>
+      <ul class="space-y-2">
+        <li><strong>User ID:</strong> {{ user.user_id }}</li>
+        <li><strong>Name:</strong> {{ user.name }}</li>
+        <li><strong>Email:</strong> {{ user.email }}</li>
+        <li><strong>Phone:</strong> {{ user.phone }}</li>
+      </ul>
+    </section>
+
+    <section class="bg-white rounded-lg shadow p-6 mb-10">
+      <h3 class="text-xl font-semibold mb-4">Latest Bills</h3>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-blue-200">
+            <th class="px-4 py-2">Bill Details</th>
+            <th class="px-4 py-2">Amount</th>
+            <th class="px-4 py-2">Due Date</th>
+            <th class="px-4 py-2">Status</th>
+            <th class="px-4 py-2">Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for bill in bills %}
+          <tr class="border-t border-blue-200 align-top">
+            <td class="px-4 py-2">
+              <div><strong>Bill ID:</strong> {{ bill.bill_id }}</div>
+              <div><strong>Type:</strong> {{ bill.bill_type }}</div>
+              <div><strong>Usage:</strong> {{ bill.usage_units }} units</div>
+              <div><strong>Meter Reading:</strong> {{ bill.meter_reading }}</div>
+            </td>
+            <td class="px-4 py-2">PKR {{ bill.amount }}</td>
+            <td class="px-4 py-2">{{ bill.due_date }}</td>
+            <td class="px-4 py-2 font-semibold {% if bill.status == 'Paid' %}text-green-700{% else %}text-red-600{% endif %}">
+              {{ bill.status }}
+            </td>
+            <td class="px-4 py-2">
+              <a href="{{ url_for('user.download_pdf', bill_id=bill.bill_id) }}" 
+                 target="_blank"
+                 class="text-blue-600 hover:underline">
+                Download PDF
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="text-center py-4 text-gray-500">No bills found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Total Unpaid Amount Section -->
+    <section class="bg-white rounded-lg shadow p-6 mb-10">
+      <h3 class="text-xl font-semibold mb-4">Total Unpaid Amount</h3>
+      <p class="text-2xl font-bold text-red-600">PKR {{ total_amount }}</p>
+    </section>
+
+    <section class="bg-white rounded-lg shadow p-6 text-center">
+      <a href="{{ url_for('user.pay_bill') }}" 
+         class="inline-block bg-yellow-400 text-blue-900 font-semibold px-6 py-3 rounded-md hover:bg-yellow-300 transition">
+        Pay Your Bills
+      </a>
+    </section>
+  </main>
+
+</body>
+</html>

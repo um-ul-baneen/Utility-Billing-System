@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Volte Serve Gas Bill Template - Professional printable invoice">
+  <title>Volte Serve Gas Bill</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff7f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .invoice-wrapper {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(255, 140, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(to right, #ff8c00, #ffb84d);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 1px;
+    }
+
+    .invoice-content {
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff8c00;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 280px;
+      background: #fff2e6;
+      padding: 15px 20px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    .box strong {
+      color: #cc5200;
+      font-size: 16px;
+    }
+
+    .editable {
+      border-bottom: 1px dashed #ccc;
+      padding: 2px;
+      display: inline-block;
+      min-width: 100px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #ffe0cc;
+      color: #cc5200;
+    }
+
+    .totals {
+      margin-top: 30px;
+      float: right;
+      width: 320px;
+    }
+
+    .totals td {
+      text-align: right;
+      padding: 8px 10px;
+    }
+
+    button {
+      margin-top: 40px;
+      padding: 12px 24px;
+      background: #ff8c00;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #cc5200;
+    }
+
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .row {
+        flex-direction: column;
+      }
+
+      .totals {
+        float: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invoice-wrapper">
+    <div class="header">
+      <h1>Volte Serve</h1>
+    </div>
+
+    <div class="invoice-content">
+      <h2>
+        <img src="https://tse4.mm.bing.net/th?id=OIP.IAwdyNVNaeU9Y8U_EoA4xgHaHa&pid=Api&P=0&h=220" alt="Gas Icon" width="48" height="48"/>
+        Gas Bill
+      </h2>
+
+      <div class="row">
+        <div class="box">
+          <strong>From:</strong><br>
+          <div contenteditable="true" class="editable">Volte Serve Ltd.</div><br>
+          <div contenteditable="true" class="editable">contact@volteserve.com</div><br>
+          <div contenteditable="true" class="editable">+92-300-0000000</div><br>
+          <div contenteditable="true" class="editable">123 Main Street, Karachi</div>
+        </div>
+        <div class="box">
+          <strong>Bill To:</strong><br>
+          <div contenteditable="true" class="editable">Client Name</div><br>
+          <div contenteditable="true" class="editable">client@example.com</div><br>
+          <div contenteditable="true" class="editable">+92-300-1234567</div><br>
+          <div contenteditable="true" class="editable">Client Address</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <strong>Invoice #: </strong><span contenteditable="true" class="editable">001</span><br>
+        <strong>Date: </strong><span contenteditable="true" class="editable">2025-05-24</span><br>
+      </div>
+
+      <table id="invoice-table">
+        <thead>
+          <tr>
+            <th>Unit Cost (PKR)</th>
+            <th>Tax (%)</th>
+            <th>Service Charge (%)</th>
+            <th>Total (PKR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true" oninput="calculateTotal()">8000</td>
+            <td contenteditable="true" oninput="calculateTotal()">8</td>
+            <td contenteditable="true" oninput="calculateTotal()">4</td>
+            <td class="line-total">PKR 0.00</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" oninput="calculateTotal()">2500</td>
+            <td contenteditable="true" oninput="calculateTotal()">8</td>
+            <td contenteditable="true" oninput="calculateTotal()">4</td>
+            <td class="line-total">PKR 0.00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <table>
+          <tr>
+            <td><strong>Subtotal:</strong></td>
+            <td id="subtotal">PKR 0.00</td>
+          </tr>
+          <tr>
+            <td><strong>Total Tax:</strong></td>
+            <td id="tax">PKR 0.00</td>
+          </tr>
+          <tr>
+            <td><strong>Service Charges:</strong></td>
+            <td id="service">PKR 0.00</td>
+          </tr>
+          <tr>
+            <td><strong>Grand Total:</strong></td>
+            <td id="grandtotal">PKR 0.00</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="footer">
+        <p>Thank you for choosing Volte Serve!</p>
+        <button onclick="calculateTotal()">Recalculate Totals</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateTotal() {
+      let rows = document.querySelectorAll("#invoice-table tbody tr");
+      let subtotal = 0, totalTax = 0, totalService = 0;
+
+      rows.forEach(row => {
+        let cells = row.querySelectorAll("td");
+        let unit = parseFloat(cells[0].innerText) || 0;
+        let taxRate = parseFloat(cells[1].innerText) || 0;
+        let serviceRate = parseFloat(cells[2].innerText) || 0;
+
+        let base = unit;
+        let tax = base * taxRate / 100;
+        let service = base * serviceRate / 100;
+        let total = base + tax + service;
+
+        subtotal += base;
+        totalTax += tax;
+        totalService += service;
+
+        cells[3].innerText = "PKR " + total.toFixed(2);
+      });
+
+      document.getElementById("subtotal").innerText = "PKR " + subtotal.toFixed(2);
+      document.getElementById("tax").innerText = "PKR " + totalTax.toFixed(2);
+      document.getElementById("service").innerText = "PKR " + totalService.toFixed(2);
+      document.getElementById("grandtotal").innerText = "PKR " + (subtotal + totalTax + totalService).toFixed(2);
+    }
+
+    window.onload = calculateTotal;
+  </script>
+
+</body>
+</html>

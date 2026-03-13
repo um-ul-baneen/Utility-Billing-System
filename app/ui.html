@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoltServe – Powering Lives, Empowering Communities</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="font-sans antialiased text-gray-800">
+    <!-- ===== Navbar ===== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+        <a href="#" class="flex items-center gap-2 text-xl font-semibold text-blue-800">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-yellow-500">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4m8-8h-4M4 12H0m16.95-6.95l-2.828 2.828M6.95 17.05l-2.828 2.828m0-14.142l2.828 2.828M17.05 17.05l2.828 2.828" />
+          </svg>
+          VoltServe
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#services" class="hover:text-blue-700">Services</a>
+          <a href="#bill-payment" class="hover:text-blue-700">Bill Payment</a>
+          <a href="#outages" class="hover:text-blue-700">Outages</a>
+          <a href="#contact" class="hover:text-blue-700">Contact</a>
+        </nav>
+        <a href="#login" class="px-4 py-2 bg-yellow-400 font-semibold rounded hover:bg-yellow-300 text-sm">Login</a>
+      </div>
+    </header>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="bg-yellow-300 py-20">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-blue-900">
+            Powering Lives,<br />Empowering Communities
+          </h1>
+          <p class="text-lg mb-8 max-w-md text-blue-900/80">
+            Reliable electricity services for homes and businesses across the region.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#bill-payment" class="px-6 py-3 bg-blue-800 text-white rounded-md font-semibold hover:bg-blue-700">Pay Your Bill</a>
+            <a href="#outages" class="px-6 py-3 border-2 border-blue-800 text-blue-800 font-semibold rounded-md hover:bg-blue-50">Report Outage</a>
+          </div>
+        </div>
+        <div class="flex justify-center md:justify-end">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-64 h-64">
+            <circle cx="100" cy="100" r="90" fill="#ffffff33" />
+            <path d="M100 30l-20 60h25l-15 60 40-70h-25l15-50z" fill="#0c4a6e" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quick Actions ===== -->
+    <section class="bg-white py-12">
+      <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-6">
+        <!-- Action Cards -->
+        <div class="flex flex-col items-center gap-2 p-4">
+          <div class="bg-blue-100 p-3 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-800" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm.75 5.25v6l4.5 2.7-.75 1.23L11.25 14V7.25h1.5z" />
+            </svg>
+          </div>
+          <span class="font-medium">Pay Bill</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 p-4">
+          <div class="bg-blue-100 p-3 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-800" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3H5a2 2 0 00-2 2v14l4-4h12a2 2 0 002-2V5a2 2 0 00-2-2z" />
+            </svg>
+          </div>
+          <span class="font-medium">Usage History</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 p-4">
+          <div class="bg-blue-100 p-3 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-800" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 00-3.516 19.403c.556.102.757-.241.757-.537..." />
+            </svg>
+          </div>
+          <span class="font-medium">Support</span>
+        </div>
+        <div class="flex flex-col items-center gap-2 p-4">
+          <div class="bg-blue-100 p-3 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-800" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M2 8.5A6.5 6.5 0 018.5 2h7A6.5 6.5 0 0122 8.5v7a6.5 6.5 0 01-6.5 6.5h-7A6.5 6.5 0 012 15.5v-7z" />
+            </svg>
+          </div>
+          <span class="font-medium">Contact Us</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services Section ===== -->
+    <section id="services" class="bg-gray-50 py-16">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-4 text-blue-800">Our Services</h2>
+        <p class="max-w-2xl mx-auto mb-12">We provide comprehensive electrical solutions to fulfill your power needs.</p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Service Cards -->
+          <!-- Residential Power, Business Solutions, Renewable Energy -->
+          <!-- Same as provided earlier -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bill Payment & App Download Section ===== -->
+    <section id="bill-payment" class="bg-yellow-300 py-16">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 px-6 items-center">
+        <!-- Bill Payment Form -->
+        <div class="bg-blue-800 text-white p-8 rounded-lg shadow-lg">
+          <h3 class="text-2xl font-bold mb-6">Quick Bill Payment</h3>
+          <form class="flex flex-col gap-4">
+            <label class="flex flex-col gap-2 text-sm">
+              Account Number
+              <input type="text" placeholder="Enter your account number" class="px-4 py-3 rounded-md text-gray-800" />
+            </label>
+            <label class="flex flex-col gap-2 text-sm">
+              Amount (PKR)
+              <input type="number" placeholder="Enter amount" class="px-4 py-3 rounded-md text-gray-800" />
+            </label>
+            <button type="submit" class="mt-4 bg-yellow-400 px-6 py-3 rounded-md font-semibold text-blue-800 hover:bg-yellow-300">Pay Now</button>
+          </form>
+        </div>
+        <!-- App Promotion -->
+        <div>
+          <h3 class="text-3xl font-bold text-blue-900 mb-4">Download Our App</h3>
+          <p class="mb-6 text-blue-900/80">Manage your electricity account, pay bills, and get real-time updates — all from your mobile device.</p>
+          <div class="flex gap-4">
+            <a href="#" class="bg-blue-800 text-white px-5 py-3 rounded-md font-semibold hover:bg-blue-700">Google Play</a>
+            <a href="#" class="bg-blue-800 text-white px-5 py-3 rounded-md font-semibold hover:bg-blue-700">App Store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-blue-800 text-white py-8">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="font-bold mb-2">VoltServe</h4>
+          <p class="text-sm">Powering lives and empowering communities with sustainable electricity solutions.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Quick Links</h4>
+          <ul class="space-y-1 text-sm">
+            <li><a href="#services" class="hover:underline">Services</a></li>
+            <li><a href="#bill-payment" class="hover:underline">Pay Bill</a></li>
+            <li><a href="#outages" class="hover:underline">Outages</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-2">Contact Us</h4>
+          <p class="text-sm">Email: support@voltserve.pk<br />Phone: +92-300-1234567</p>
+        </div>
+      </div>
+      <div class="text-center text-sm mt-6">© 2025 VoltServe. All rights reserved.</div>
+    </footer>
+  </body>
+</html>
